@@ -1,0 +1,24 @@
+---
+- name: Zero Downtime Rolling Cluster Upgrade
+  hosts: localhost
+  gather_facts: no
+  vars:
+    target_version: "7.2.6"
+  tasks:
+    - name: Upgrade Replica Nodes sequentially
+      include_tasks: upgrade_single.yml
+      loop:
+        - { name: 'redis-node-4' }
+        - { name: 'redis-node-5' }
+        - { name: 'redis-node-6' }
+      loop_control:
+        loop_var: node_item
+
+    - name: Upgrade Master Nodes sequentially with Failover
+      include_tasks: upgrade_master.yml
+      loop:
+        - { name: 'redis-node-1', replica_ip: '10.10.0.14' }
+        - { name: 'redis-node-2', replica_ip: '10.10.0.15' }
+        - { name: 'redis-node-3', replica_ip: '10.10.0.16' }
+      loop_control:
+        loop_var: master_item

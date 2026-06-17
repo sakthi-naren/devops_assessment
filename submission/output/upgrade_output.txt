@@ -1,0 +1,237 @@
+Checking prerequisites...
+✓ Podman runtime discovered.
+✓ Ansible framework discovered.
+Proceeding...
+
+
+PLAY [Zero Downtime Rolling Cluster Upgrade] *************************************************
+
+TASK [Upgrade Replica Nodes sequentially] ****************************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_single.yml for localhost => (item={'name': 'redis-node-4'})
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_single.yml for localhost => (item={'name': 'redis-node-5'})
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_single.yml for localhost => (item={'name': 'redis-node-6'})
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-4(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-4(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-4(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-4(127.0.0.1)]
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-5(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-5(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-5(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-5(127.0.0.1)]
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-6(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-6(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-6(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-6(127.0.0.1)]
+
+TASK [Upgrade Master Nodes sequentially with Failover] ***************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_master.yml for localhost => (item={'name': 'redis-node-1', 'replica_ip': '10.10.0.14'})
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_master.yml for localhost => (item={'name': 'redis-node-2', 'replica_ip': '10.10.0.15'})
+included: /home/amaran/DevOps/submission/ansible/playbooks/upgrade_master.yml for localhost => (item={'name': 'redis-node-3', 'replica_ip': '10.10.0.16'})
+
+TASK [Triggering Failover Pivot for Master redis-node-1] *************************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Wait for Failover sync stabilization] **************************************************
+Pausing for 12 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-1(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-1(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-1(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Triggering Failover Pivot for Master redis-node-2] *************************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Wait for Failover sync stabilization] **************************************************
+Pausing for 12 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-2(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-2(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-2(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-2(127.0.0.1)]
+
+TASK [Triggering Failover Pivot for Master redis-node-3] *************************************
+changed: [localhost -> redis-node-1(127.0.0.1)]
+
+TASK [Wait for Failover sync stabilization] **************************************************
+Pausing for 12 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [Execute clean source installation steps] ***********************************************
+included: /home/amaran/DevOps/submission/ansible/playbooks/install_tasks.yml for localhost
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Create Redis system directories] *******************************************************
+ok: [localhost -> redis-node-3(127.0.0.1)] => (item=/var/lib/redis)
+ok: [localhost -> redis-node-3(127.0.0.1)] => (item=/etc/redis)
+ok: [localhost -> redis-node-3(127.0.0.1)] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+ok: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Compile and install Redis binaries] ****************************************************
+ok: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+ok: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+changed: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [localhost -> redis-node-3(127.0.0.1)]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [localhost -> redis-node-3(127.0.0.1)]
+
+PLAY RECAP ***********************************************************************************
+localhost                  : ok=72   changed=20   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

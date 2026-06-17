@@ -1,0 +1,8 @@
+---
+- name: Upgrading Passive Node {{ node_item.name }}
+  delegate_to: "{{ node_item.name }}"
+  block:
+    - name: Execute clean source installation steps
+      include_tasks: install_tasks.yml
+      vars:
+        target_version: "7.2.6"

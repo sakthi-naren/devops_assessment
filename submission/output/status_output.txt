@@ -1,0 +1,27 @@
+Checking prerequisites...
+✓ Podman runtime discovered.
+✓ Ansible framework discovered.
+Proceeding...
+
+
+PLAY [Fetch Cluster Health Status Dashboard] ***********************************
+
+TASK [Get Cluster State Check] *************************************************
+changed: [redis-node-1]
+
+TASK [Get Node Map Layout] *****************************************************
+changed: [redis-node-1]
+
+TASK [Show Cluster Diagnostics Dashboard] **************************************
+ok: [redis-node-1] => {
+    "msg": [
+        "========= CLUSTER HEALTH INFO =========",
+        "cluster_state:ok\r\ncluster_slots_assigned:16384\r\ncluster_slots_ok:16384\r\ncluster_slots_pfail:0\r\ncluster_slots_fail:0\r\ncluster_known_nodes:6\r\ncluster_size:3\r\ncluster_current_epoch:6\r\ncluster_my_epoch:1\r\ncluster_stats_messages_ping_sent:909\r\ncluster_stats_messages_pong_sent:909\r\ncluster_stats_messages_sent:1818\r\ncluster_stats_messages_ping_received:904\r\ncluster_stats_messages_pong_received:909\r\ncluster_stats_messages_meet_received:5\r\ncluster_stats_messages_received:1818\r\ntotal_cluster_links_buffer_limit_exceeded:0",
+        "========= CLUSTER NODES MAP =========",
+        "3e1504eafc81e6c38741f256532508e76e2393a3 10.10.0.11:6379@16379 myself,master - 0 1781702654000 1 connected 0-5460\nd33a51261e3d46a1db4d8b9276f856437f72daf4 10.10.0.16:6379@16379 slave 68e077c1de207b3c3b1c2d5eec233bd031b81631 0 1781702655729 2 connected\n1e0b50e6913bb5ba6f21fcf85b3e26f31ad625aa 10.10.0.15:6379@16379 slave 3e1504eafc81e6c38741f256532508e76e2393a3 0 1781702655527 1 connected\ne15b3c8c611ca24151458c70edd2d313419e78d7 10.10.0.14:6379@16379 slave 2b178bf188e900656be2b92140d018cb7802fc56 0 1781702653518 3 connected\n68e077c1de207b3c3b1c2d5eec233bd031b81631 10.10.0.12:6379@16379 master - 0 1781702654000 2 connected 5461-10922\n2b178bf188e900656be2b92140d018cb7802fc56 10.10.0.13:6379@16379 master - 0 1781702654000 3 connected 10923-16383"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+redis-node-1               : ok=3    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

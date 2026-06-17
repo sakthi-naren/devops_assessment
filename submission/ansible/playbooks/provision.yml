@@ -1,0 +1,9 @@
+---
+- name: Install and Provision Redis Cluster Nodes
+  hosts: redis_nodes
+  become: yes
+  tasks:
+    - name: Run shared installation tasks
+      include_tasks: install_tasks.yml
+      vars:
+        target_version: "7.0.15"

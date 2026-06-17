@@ -1,0 +1,67 @@
+networks:
+  redis-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+
+services:
+  redis-node-1:
+    build:
+      context: .
+    container_name: redis-node-1
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.11
+    ports:
+      - "2201:22"
+
+  redis-node-2:
+    build:
+      context: .
+    container_name: redis-node-2
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.12
+    ports:
+      - "2202:22"
+
+  redis-node-3:
+    build:
+      context: .
+    container_name: redis-node-3
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.13
+    ports:
+      - "2203:22"
+
+  redis-node-4:
+    build:
+      context: .
+    container_name: redis-node-4
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.14
+    ports:
+      - "2204:22"
+
+  redis-node-5:
+    build:
+      context: .
+    container_name: redis-node-5
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.15
+    ports:
+      - "2205:22"
+
+  redis-node-6:
+    build:
+      context: .
+    container_name: redis-node-6
+    networks:
+      redis-net:
+        ipv4_address: 10.10.0.16
+    ports:
+      - "2206:22"

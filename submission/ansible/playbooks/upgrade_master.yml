@@ -1,0 +1,16 @@
+---
+- name: Triggering Failover Pivot for Master {{ master_item.name }}
+  delegate_to: redis-node-1
+  shell: "redis-cli -h {{ master_item.replica_ip }} -p 6379 CLUSTER FAILOVER"
+  
+- name: Wait for Failover sync stabilization
+  pause:
+    seconds: 12
+
+- name: Upgrade the Old Master Node safely
+  delegate_to: "{{ master_item.name }}"
+  block:
+    - name: Execute clean source installation steps
+      include_tasks: install_tasks.yml
+      vars:
+        target_version: "7.2.6"

@@ -1,0 +1,20 @@
+---
+- name: Fetch Cluster Health Status Dashboard
+  hosts: redis-node-1
+  gather_facts: no
+  tasks:
+    - name: Get Cluster State Check
+      shell: "redis-cli -p 6379 cluster info"
+      register: cluster_info
+
+    - name: Get Node Map Layout
+      shell: "redis-cli -p 6379 cluster nodes"
+      register: cluster_nodes
+
+    - name: Show Cluster Diagnostics Dashboard
+      debug:
+        msg:
+          - "========= CLUSTER HEALTH INFO ========="
+          - "{{ cluster_info.stdout }}"
+          - "========= CLUSTER NODES MAP ========="
+          - "{{ cluster_nodes.stdout }}"

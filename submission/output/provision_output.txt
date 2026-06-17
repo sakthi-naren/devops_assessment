@@ -1,0 +1,122 @@
+Checking prerequisites...
+✓ Podman runtime discovered.
+✓ Ansible framework discovered.
+Proceeding...
+
+
+PLAY [Install and Provision Redis Cluster Nodes] *********************************************
+
+TASK [Gathering Facts] ***********************************************************************
+ok: [redis-node-2]
+ok: [redis-node-4]
+ok: [redis-node-3]
+ok: [redis-node-1]
+ok: [redis-node-5]
+ok: [redis-node-6]
+
+TASK [Ensure required build tools are installed] *********************************************
+ok: [redis-node-2]
+ok: [redis-node-1]
+ok: [redis-node-5]
+ok: [redis-node-4]
+ok: [redis-node-3]
+ok: [redis-node-6]
+
+TASK [Create Redis system directories] *******************************************************
+changed: [redis-node-1] => (item=/var/lib/redis)
+changed: [redis-node-5] => (item=/var/lib/redis)
+changed: [redis-node-2] => (item=/var/lib/redis)
+changed: [redis-node-4] => (item=/var/lib/redis)
+changed: [redis-node-3] => (item=/var/lib/redis)
+changed: [redis-node-1] => (item=/etc/redis)
+changed: [redis-node-2] => (item=/etc/redis)
+changed: [redis-node-5] => (item=/etc/redis)
+changed: [redis-node-3] => (item=/etc/redis)
+changed: [redis-node-4] => (item=/etc/redis)
+changed: [redis-node-2] => (item=/tmp/redis-build)
+changed: [redis-node-1] => (item=/tmp/redis-build)
+changed: [redis-node-4] => (item=/tmp/redis-build)
+changed: [redis-node-3] => (item=/tmp/redis-build)
+changed: [redis-node-5] => (item=/tmp/redis-build)
+changed: [redis-node-6] => (item=/var/lib/redis)
+changed: [redis-node-6] => (item=/etc/redis)
+changed: [redis-node-6] => (item=/tmp/redis-build)
+
+TASK [Download precise Redis source code package] ********************************************
+changed: [redis-node-4]
+changed: [redis-node-5]
+changed: [redis-node-2]
+changed: [redis-node-1]
+changed: [redis-node-3]
+changed: [redis-node-6]
+
+TASK [Extract Redis source archive] **********************************************************
+changed: [redis-node-4]
+changed: [redis-node-3]
+changed: [redis-node-5]
+changed: [redis-node-2]
+changed: [redis-node-1]
+changed: [redis-node-6]
+
+TASK [Compile and install Redis binaries] ****************************************************
+changed: [redis-node-1]
+changed: [redis-node-2]
+changed: [redis-node-3]
+changed: [redis-node-5]
+changed: [redis-node-4]
+changed: [redis-node-6]
+
+TASK [Deploy customized Redis configuration from template] ***********************************
+changed: [redis-node-2]
+changed: [redis-node-1]
+changed: [redis-node-3]
+changed: [redis-node-5]
+changed: [redis-node-4]
+changed: [redis-node-6]
+
+TASK [Force stop old Redis instances if running during upgrade] ******************************
+fatal: [redis-node-2]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.004664", "end": "2026-06-17 04:18:08.115146", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.110482", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+fatal: [redis-node-1]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.023614", "end": "2026-06-17 04:18:08.200976", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.177362", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+fatal: [redis-node-5]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.011680", "end": "2026-06-17 04:18:08.189042", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.177362", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+fatal: [redis-node-4]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.012785", "end": "2026-06-17 04:18:08.260343", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.247558", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+fatal: [redis-node-3]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.012408", "end": "2026-06-17 04:18:08.269236", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.256828", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+fatal: [redis-node-6]: FAILED! => {"changed": true, "cmd": "redis-cli -p 6379 shutdown", "delta": "0:00:00.005379", "end": "2026-06-17 04:18:08.507114", "msg": "non-zero return code", "rc": 1, "start": "2026-06-17 04:18:08.501735", "stderr": "Could not connect to Redis at 127.0.0.1:6379: Connection refused", "stderr_lines": ["Could not connect to Redis at 127.0.0.1:6379: Connection refused"], "stdout": "", "stdout_lines": []}
+...ignoring
+
+TASK [Launch Redis Server instance in background] ********************************************
+changed: [redis-node-1]
+changed: [redis-node-3]
+changed: [redis-node-2]
+changed: [redis-node-5]
+changed: [redis-node-4]
+changed: [redis-node-6]
+
+TASK [Wait for Redis port to become fully active] ********************************************
+ok: [redis-node-1]
+ok: [redis-node-2]
+ok: [redis-node-4]
+ok: [redis-node-5]
+ok: [redis-node-3]
+ok: [redis-node-6]
+
+PLAY RECAP ***********************************************************************************
+redis-node-1               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+redis-node-2               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+redis-node-3               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+redis-node-4               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+redis-node-5               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+redis-node-6               : ok=10   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+
+
+PLAY [Initialize Redis Cluster Topology] *****************************************************
+
+TASK [Meet nodes and create cluster layout] **************************************************
+changed: [redis-node-1]
+
+PLAY RECAP ***********************************************************************************
+redis-node-1               : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0  

@@ -1,0 +1,7 @@
+---
+- name: Test Infrastructure Connection
+  hosts: redis_nodes
+  gather_facts: no
+  tasks:
+    - name: Ping the nodes
+      ping:

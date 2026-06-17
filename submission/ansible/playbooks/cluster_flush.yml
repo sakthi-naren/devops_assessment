@@ -1,0 +1,12 @@
+---
+- name: Hard Reset and Clear Leftover Redis Memory
+  hosts: redis_nodes
+  gather_facts: no
+  tasks:
+    - name: Wipe database keys clean
+      shell: "redis-cli -p 6379 FLUSHALL"
+      ignore_errors: yes
+
+    - name: Reset cluster configurations completely
+      shell: "redis-cli -p 6379 CLUSTER RESET HARD"
+      ignore_errors: yes
