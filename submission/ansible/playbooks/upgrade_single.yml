@@ -2,7 +2,9 @@
 - name: Upgrading Passive Node {{ node_item.name }}
   delegate_to: "{{ node_item.name }}"
   block:
-    - name: Execute clean source installation steps
-      include_tasks: install_tasks.yml
+    - name: Execute clean role installation steps
+      include_role:
+        name: redis_node
       vars:
         target_version: "7.2.6"
+        redis_cluster_ip: "{{ hostvars[node_item.name]['redis_cluster_ip'] }}"

@@ -1,0 +1,50 @@
+- name: Ensure required build tools are installed
+  apt:
+    name: [ 'wget', 'make', 'gcc', 'libc6-dev' ]
+    state: present
+    update_cache: yes
+
+- name: Create Redis system directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: ['/var/lib/redis', '/etc/redis', '/tmp/redis-build']
+
+- name: Download precise Redis source code package
+  get_url:
+    url: "https://download.redis.io/releases/redis-{{ target_version | default('7.0.15') }}.tar.gz"
+    dest: "/tmp/redis-build/redis.tar.gz"
+
+- name: Extract Redis source archive
+  unarchive:
+    src: "/tmp/redis-build/redis.tar.gz"
+    dest: "/tmp/redis-build/"
+    remote_src: yes
+
+- name: Compile and install Redis binaries
+  shell: |
+    cd /tmp/redis-build/redis-*
+    make && make install
+  args:
+    creates: /usr/local/bin/redis-server
+
+- name: Deploy customized Redis configuration from template
+  template:
+    src: ../templates/redis.conf.j2
+    dest: /etc/redis/redis.conf
+  vars:
+    # Forces Ansible to extract the cluster IP from the specific node being processed
+    redis_cluster_ip: "{{ hostvars[inventory_hostname]['redis_cluster_ip'] | default(hostvars[item]['redis_cluster_ip'] if item is defined else hostvars[node_item.name]['redis_cluster_ip'] if node_item is defined else hostvars[master_item.name]['redis_cluster_ip']) }}"
+
+- name: Force stop old Redis instances if running during upgrade
+  shell: "redis-cli -p 6379 shutdown"
+  ignore_errors: yes
+
+- name: Launch Redis Server instance in background
+  shell: "redis-server /etc/redis/redis.conf --daemonize yes"
+
+- name: Wait for Redis port to become fully active
+  wait_for:
+    port: 6379
+    timeout: 15

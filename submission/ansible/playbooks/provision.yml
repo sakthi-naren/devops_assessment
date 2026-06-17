@@ -1,9 +1,8 @@
 ---
-- name: Install and Provision Redis Cluster Nodes
+- name: Install and Provision Redis Cluster Nodes via Roles
   hosts: redis_nodes
   become: yes
-  tasks:
-    - name: Run shared installation tasks
-      include_tasks: install_tasks.yml
+  roles:
+    - role: redis_node
       vars:
         target_version: "7.0.15"
